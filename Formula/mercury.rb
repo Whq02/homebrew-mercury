@@ -41,6 +41,9 @@ class Mercury < Formula
     as_packed.select! { |path| (libexec/path).file? && !(libexec/path).symlink? }
     (prefix/"as-packed").mkpath
     system "tar", "-cf", prefix/"as-packed/payload.tar", "-C", libexec, *as_packed
+    # The native library's header has no room for the longer ID Homebrew writes,
+    # so its linkage step fails on it. It waits in the tar until that step is over.
+    rm Dir[libexec/"vendor/native/**/*.{dylib,node}"] if OS.mac?
     # The release this formula installs writes the launcher of Mercury's own
     # installer to ~/.local/bin/mercury at every start. From a Homebrew install
     # that launcher cannot run, and ahead of Homebrew on PATH it is the command
