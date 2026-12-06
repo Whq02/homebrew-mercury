@@ -4,23 +4,23 @@
 class Mercury < Formula
   desc "AI coding sessions in your terminal, on the providers you choose"
   homepage "https://mercury-cli.ai"
-  version "1.1.3"
+  version "1.1.4"
   license "SEE LICENSE IN https://github.com/Whq02/MercuryCLI/blob/main/LICENSE.md"
 
   on_macos do
     on_arm do
-      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.3/mercury-v1.1.3-macos-arm64.tar.gz"
-      sha256 "8e1e3838594288dc32302cc71ee1fa012b6a4194b2e3516da051ee53e7db7109"
+      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.4/mercury-v1.1.4-macos-arm64.tar.gz"
+      sha256 "94f36564ad342161b118a690cb9fbe79695ad875dd8093925c0deee92e4c13aa"
     end
     on_intel do
-      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.3/mercury-v1.1.3-macos-x64.tar.gz"
-      sha256 "e53b6fa92a13074ca3ce8ef60993f19323291ea8003dfb8ef2002ce7b91613d3"
+      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.4/mercury-v1.1.4-macos-x64.tar.gz"
+      sha256 "74b99d5ca8a238fdcc59929c3409c073543a07466399cb3a438cfeeb7aafeb46"
     end
   end
   on_linux do
     on_intel do
-      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.3/mercury-v1.1.3-linux-x64.tar.gz"
-      sha256 "95d7d08afeb64b48556ad66e1aa3627847038857e750e1adb55bf304b21d5476"
+      url "https://github.com/Whq02/MercuryCLI/releases/download/v1.1.4/mercury-v1.1.4-linux-x64.tar.gz"
+      sha256 "3c7534bef58c1bd9e0e408c8541a4bfbc65a8b9e9d5ac160381482bfd6f8717e"
     end
   end
 
@@ -41,9 +41,6 @@ class Mercury < Formula
     as_packed.select! { |path| (libexec/path).file? && !(libexec/path).symlink? }
     (prefix/"as-packed").mkpath
     system "tar", "-cf", prefix/"as-packed/payload.tar", "-C", libexec, *as_packed
-    # The native library's header has no room for the longer ID Homebrew writes,
-    # so its linkage step fails on it. It waits in the tar until that step is over.
-    rm Dir[libexec/"vendor/native/**/*.{dylib,node}"] if OS.mac?
     # The release this formula installs writes the launcher of Mercury's own
     # installer to ~/.local/bin/mercury at every start. From a Homebrew install
     # that launcher cannot run, and ahead of Homebrew on PATH it is the command
