@@ -4,27 +4,27 @@
 class Mercury < Formula
   desc "AI coding sessions in your terminal, on the providers you choose"
   homepage "https://mercury-cli.ai"
-  version "2.0.1"
+  version "2.0.2"
   license "SEE LICENSE IN https://github.com/Whq02/MercuryCLI/blob/main/LICENSE.md"
 
   on_macos do
     on_arm do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-macos-arm64.tar.gz"
-      sha256 "69664d5c9cba2df62ecf88f3a9bc1460874cae1f0f0db40af9c31a2b370a4f1b"
+      sha256 "f14890a45e2f149cfcea0b73d61ecc58231741cb0a35b4ea28be418fab13c739"
     end
     on_intel do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-macos-x64.tar.gz"
-      sha256 "72fe121ca59203009762f00302a0ab8ec532ae5e02f204bdc0b084eed01bd8f1"
+      sha256 "8f56c130954e4077b1fffc7de8ebbf25b33af1c33087f872968fca8e5b4268f0"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-linux-arm64.tar.gz"
-      sha256 "d04c1b31e141ee3a8e41e884f8358cb0a6dca12f89310a26a4ae7d61577519a6"
+      sha256 "919593087cc768bddf28f7943718ef06d0624d61fb7c0877efaeefec9f358af0"
     end
     on_intel do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-linux-x64.tar.gz"
-      sha256 "931cde28c73c0160b45ff7c01f96640081d6c3cbdc4141098ad0e2e8d10607f6"
+      sha256 "2557768e05860850d902df6663a1aeb5e1203fa0d094595d7f526c3ef4b4f4d6"
     end
   end
 
@@ -88,10 +88,10 @@ class Mercury < Formula
 
   def caveats
     <<~EOS
-      The first time that you run `mercury`, it installs Mercury #{version} in your user folder.
-      After that, Mercury updates itself: run `mercury update`.
+      For a new installation, run `mercury`.
+      After `brew upgrade mercury`, run `mercury update` to use the new version.
       To remove the `mercury` command, run `mercury install --uninstall`, then `brew uninstall mercury`.
-      The installed versions, your settings and your sessions stay in `~/.quicksilver`.
+      Your settings and sessions stay in `~/.quicksilver`.
     EOS
   end
 
