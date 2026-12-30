@@ -4,27 +4,27 @@
 class Mercury < Formula
   desc "AI coding sessions in your terminal, on the providers you choose"
   homepage "https://mercury-cli.ai"
-  version "2.0.4"
+  version "2.0.5"
   license "SEE LICENSE IN https://github.com/Whq02/MercuryCLI/blob/main/LICENSE.md"
 
   on_macos do
     on_arm do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-macos-arm64.tar.gz"
-      sha256 "2a11d22666f42273c4fcdd859233fe31271ddf7ac6a1d51c20bf500ef28efdbb"
+      sha256 "80867c798a7669d4a741bdf8a8fd36cd32e8995da547329c18f6c1f735171c8f"
     end
     on_intel do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-macos-x64.tar.gz"
-      sha256 "eb7e1ce313de95900da93d00769cd21573f3b5c13b8e1b8baa0c1f0c91494b3c"
+      sha256 "580174acb235db40ef347c471f7effa303031ad8cedf725e40bb19e23e48e88b"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-linux-arm64.tar.gz"
-      sha256 "eea5aec50b54349d09cc6c51e7e2b0db8189e7b1d595bc54c938e56eac87415e"
+      sha256 "ff405d95788cf0414ced9bc42a675176e2c6d3339c717fefe9431b002dab3767"
     end
     on_intel do
       url "https://github.com/Whq02/MercuryCLI/releases/download/#{version}/mercury-v#{version}-linux-x64.tar.gz"
-      sha256 "16bcc41c9c6a3709c4ce3047a6dff413b70225bd77cc607eeaaca546c7d086f2"
+      sha256 "7ed9e24b824cebcd419b95485f19f5ddd48839a52ebfd7a7b2caa907b75265e2"
     end
   end
 
